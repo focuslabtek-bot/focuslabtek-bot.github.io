@@ -33,6 +33,9 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
+    <div class="hero-orb hero-orb--3"></div>
     <div class="hero__inner">
       <span class="hero__eyebrow">Corporate Breathwork</span>
       <h1>Your team is burning out.<br/>There's a proven fix.</h1>
@@ -51,26 +54,26 @@
       <h2 class="section-title">Stress is costing your organization — a lot.</h2>
       <p class="section-subtitle">The numbers are hard to ignore. Workplace stress is not a soft HR concern; it's a bottom-line issue.</p>
 
-      <div class="stat-grid">
-        <div class="stat-block">
+      <div class="stat-grid fade-in">
+        <div class="stat-block fade-in">
           <span class="stat-block__number">$17B</span>
           <span class="stat-block__label">Lost annually to stress-related absenteeism in U.S. companies</span>
         </div>
-        <div class="stat-block">
+        <div class="stat-block fade-in">
           <span class="stat-block__number">60%</span>
           <span class="stat-block__label">Of U.S. employees report mental health symptoms impacting their work</span>
         </div>
-        <div class="stat-block">
+        <div class="stat-block fade-in">
           <span class="stat-block__number">3×</span>
           <span class="stat-block__label">More likely: burned-out employees to actively seek a new job</span>
         </div>
-        <div class="stat-block">
+        <div class="stat-block fade-in">
           <span class="stat-block__number">76%</span>
           <span class="stat-block__label">Of workers report at least one symptom of a mental health condition</span>
         </div>
       </div>
 
-      <p style="text-align:center; margin-top: 2rem; font-size: 0.85rem; color: #777;">Sources: American Institute of Stress, APA Work and Well-being Survey, Mind Share Partners.</p>
+      <p style="text-align:center; margin-top: 2rem; font-size: 0.85rem; color: rgba(233,213,255,0.4);">Sources: American Institute of Stress, APA Work and Well-being Survey, Mind Share Partners.</p>
     </div>
   </section>
 
@@ -82,17 +85,17 @@
       <p class="section-subtitle">Sessions are designed for the real workplace: no mats required, no spiritual prerequisite, no lost afternoon.</p>
 
       <div class="card-grid">
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">🧭</div>
           <h3>Workshops &amp; Intensives</h3>
           <p>Half-day or full-day breathwork workshops for teams and departments. Ideal for offsite events, quarterly resets, or leadership development days.</p>
         </div>
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">🎙️</div>
           <h3>Keynotes &amp; Demos</h3>
           <p>A compelling 45–60 minute keynote that introduces breathwork science, includes a live group practice, and sends your audience home transformed.</p>
         </div>
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">📅</div>
           <h3>Ongoing Programs</h3>
           <p>Weekly or bi-weekly sessions embedded into your company calendar. Build resilience at the organizational level, not just individually.</p>
@@ -110,7 +113,7 @@
     <div class="container">
       <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center;">
         <div>
-          <img src="https://placehold.co/520x440/8faf8f/ffffff?text=Your+Photo" alt="[YOUR PHOTO] — Facilitator headshot placeholder" style="border-radius: 8px; width: 100%;" />
+          <img src="https://placehold.co/520x440/6b21a8/e9d5ff?text=Your+Photo" alt="[YOUR PHOTO] — Facilitator headshot placeholder" style="border-radius: 8px; width: 100%;" />
           <!-- PLACEHOLDER: Replace src with your actual photo -->
         </div>
         <div>
@@ -132,12 +135,12 @@
       <span class="section-label">Testimonials</span>
       <h2 class="section-title" style="margin-bottom: 2.5rem;">What teams are saying.</h2>
 
-      <div class="pull-quote" style="margin-bottom: 2rem;">
+      <div class="pull-quote fade-in" style="margin-bottom: 2rem;">
         <p class="pull-quote__text">"I was skeptical going in — I'm a data person. But within 10 minutes I could feel the difference. Our whole team came back from that session sharper. We've made it a quarterly thing."</p>
         <span class="pull-quote__author">— [Jane D., VP of Engineering, SaaS Company] <!-- PLACEHOLDER --></span>
       </div>
 
-      <div class="pull-quote">
+      <div class="pull-quote fade-in">
         <p class="pull-quote__text">"We brought breathwork in as part of our burnout prevention initiative. Six months later, our voluntary turnover dropped noticeably and the team keeps asking when the next session is."</p>
         <span class="pull-quote__author">— [Marcus R., Head of People Ops, Financial Services Firm] <!-- PLACEHOLDER --></span>
       </div>
@@ -196,6 +199,16 @@
       toggle.classList.toggle('open');
       links.classList.toggle('open');
     });
+
+    // Scroll fade-in animations
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
   </script>
 
 </body>

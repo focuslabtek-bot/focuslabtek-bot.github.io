@@ -33,6 +33,8 @@
 
   <!-- ===================== PAGE HERO ===================== -->
   <section class="page-hero">
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
     <span class="section-label">About</span>
     <h1>Meet [YOUR NAME]</h1>
     <p>Certified breathwork facilitator. Former [INDUSTRY PROFESSIONAL]. Quietly passionate about helping people breathe their way to better work. <!-- PLACEHOLDER --></p>
@@ -43,7 +45,7 @@
     <div class="container">
       <div class="about-grid">
         <div>
-          <img src="https://placehold.co/480x560/8faf8f/ffffff?text=Your+Photo" alt="[YOUR PHOTO] — Professional headshot of [YOUR NAME]" />
+          <img src="https://placehold.co/480x560/6b21a8/e9d5ff?text=Your+Photo" alt="[YOUR PHOTO] — Professional headshot of [YOUR NAME]" />
           <!-- PLACEHOLDER: Replace src with your actual photo -->
         </div>
         <div>
@@ -76,28 +78,28 @@
       </div>
 
       <div class="credentials-list" style="max-width: 720px; margin: 0 auto;">
-        <div class="credential">
+        <div class="credential fade-in">
           <div class="credential__icon">🎓</div>
           <div>
             <h4>[Certification Name, e.g. Certified Breathwork Facilitator — [School/Program]] <!-- PLACEHOLDER --></h4>
             <p>[Year] · [Duration, e.g. 200-hour training] <!-- PLACEHOLDER --></p>
           </div>
         </div>
-        <div class="credential">
+        <div class="credential fade-in">
           <div class="credential__icon">🧠</div>
           <div>
             <h4>[Additional Training, e.g. Trauma-Informed Practices — [Organization]] <!-- PLACEHOLDER --></h4>
             <p>[Year] <!-- PLACEHOLDER --></p>
           </div>
         </div>
-        <div class="credential">
+        <div class="credential fade-in">
           <div class="credential__icon">🏢</div>
           <div>
             <h4>[Corporate / Workplace Wellness Credential] <!-- PLACEHOLDER --></h4>
             <p>[Year] <!-- PLACEHOLDER --></p>
           </div>
         </div>
-        <div class="credential">
+        <div class="credential fade-in">
           <div class="credential__icon">📖</div>
           <div>
             <h4>[Ongoing education / membership, e.g. Member, Global Breathwork Alliance] <!-- PLACEHOLDER --></h4>
@@ -118,17 +120,17 @@
       </div>
 
       <div class="card-grid" style="margin-top: 2.5rem;">
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">📊</div>
           <h3>Grounded in Research</h3>
           <p>Techniques are drawn from peer-reviewed science on respiratory physiology, HRV (heart rate variability), and nervous system regulation — not trend-driven wellness culture.</p>
         </div>
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">🎯</div>
           <h3>Outcome-Oriented</h3>
           <p>Sessions are built around your team's specific needs — whether that's pre-merger stress, post-layoff morale, or simply consistent peak performance during a heavy sprint cycle.</p>
         </div>
-        <div class="card">
+        <div class="card fade-in">
           <div class="card__icon">🤝</div>
           <h3>Inclusive &amp; Accessible</h3>
           <p>No prior experience needed. Sessions work across cultures, fitness levels, and skepticism levels. Everyone breathes — which means everyone can benefit.</p>
@@ -185,6 +187,16 @@
       toggle.classList.toggle('open');
       links.classList.toggle('open');
     });
+
+    // Scroll fade-in animations
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
   </script>
 
 </body>
